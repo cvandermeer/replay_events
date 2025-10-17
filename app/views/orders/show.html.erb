@@ -8,6 +8,6 @@
 <h2>events</h2>
 <ul>
   <% @events.each do |event| %>
-    <li><%= event.event_type %></li>
+    <li><%= "#{event.event_type} (#{event.metadata[:timestamp].strftime('%H:%M')})" %></li>
   <% end %>
 </ul>
