@@ -36,8 +36,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_17_130022) do
   end
 
   create_table "orders", force: :cascade do |t|
+    t.string "order_number"
     t.string "customer_name"
     t.string "state"
+    t.string "address"
+    t.string "city"
+    t.string "zipcode"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end

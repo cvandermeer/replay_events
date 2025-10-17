@@ -1,0 +1,13 @@
+<h1>Order <%= @order.order_number %></h1>
+<p>Customer Name: <%= @order.customer_name %></p>
+<p>Address: <%= @order.address %></p>
+<p>City: <%= @order.city %></p>
+<p>Zipcode: <%= @order.zipcode %></p>
+<p>State: <%= @order.state %></p>
+
+<h2>events</h2>
+<ul>
+  <% @events.each do |event| %>
+    <li><%= event.event_type %></li>
+  <% end %>
+</ul>

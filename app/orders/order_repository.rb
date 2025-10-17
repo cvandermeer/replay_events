@@ -3,9 +3,9 @@ class OrderRepository
     @repository = AggregateRoot::Repository.new(event_store)
   end
 
-  def with_order(order_id, &block)
-    stream_name = "Order$#{order_id}"
-    repository.with_aggregate(Order.new, stream_name, &block)
+  def with_order(order_number, &block)
+    stream_name = "Order$#{order_number}"
+    repository.with_aggregate(Order.new(order_number), stream_name, &block)
   end
 
   private

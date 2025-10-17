@@ -13,8 +13,10 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :orders, only: [:index, :new, :show] do
+  resources :orders, param: :order_number, only: [:index, :new, :show, :edit] do
     post :submit, on: :collection
+    get :edit_address, on: :member
+    patch :change_address, on: :member
   end
 
   root "orders#index"
