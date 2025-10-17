@@ -1,0 +1,10 @@
+<%= form_for :order, url: submit_orders_path do |f| %>
+  <div class="field">
+    <%= f.label :customer_name %>
+    <%= f.text_field :customer_name %>
+  </div>
+
+  <div class="field">
+    <%= f.submit "Create Order" %>
+  </div>
+<% end %>
