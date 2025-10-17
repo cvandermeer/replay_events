@@ -71,7 +71,7 @@ class OrdersController < ApplicationController
 
   def replay_order_until_event(order_number, event_id)
     order = Order.new(order_number)
-    events = event_store.read.stream("Order$#{order_number}")
+    events = Rails.configuration.event_store.read.stream("Order$#{order_number}")
     events.each do |event|
       order.apply(event)
       break if event.event_id == event_id
