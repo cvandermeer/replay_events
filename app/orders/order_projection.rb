@@ -10,7 +10,8 @@ class OrderProjection
       order = OrderReadModel.find_by(order_number: event.data[:order_number])
       order.update!(
         address: event.data[:address],
-        city: event.data[:city]
+        city: event.data[:city],
+        zipcode: event.data[:zipcode]  # Was missing!
       )
     end
   end

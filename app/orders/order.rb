@@ -1,11 +1,10 @@
 class Order
   include AggregateRoot
 
-  attr_reader :state, :order_number, :customer_name, :address, :city, :zipcode
+  attr_reader :order_number, :customer_name, :address, :city, :zipcode
 
   def initialize(order_number)
     @order_number = order_number
-    @state= :new
   end
 
   def submit(customer_name:)
@@ -17,13 +16,10 @@ class Order
   end
 
   on OrderSubmitted do |event|
-    @state = :submitted
-    @order_number = @order_number
     @customer_name = event.data[:customer_name]
   end
 
   on OrderAddressChanged do |event|
-    @state = :complete
     @address = event.data[:address]
     @city = event.data[:city]
     @zipcode = event.data[:zipcode]
