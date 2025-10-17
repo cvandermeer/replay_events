@@ -1,13 +1,23 @@
 <h1>Order <%= @order.order_number %></h1>
-<p>Customer Name: <%= @order.customer_name %></p>
-<p>Address: <%= @order.address %></p>
-<p>City: <%= @order.city %></p>
-<p>Zipcode: <%= @order.zipcode %></p>
-<p>State: <%= @order.state %></p>
 
-<h2>events</h2>
+<% if @current_event %>
+  <p><em>Showing state at event: <%= @current_event.event_type %> (<%= @current_event.metadata[:timestamp].strftime('%Y-%m-%d %H:%M:%S') %>)</em></p>
+  <%= link_to "Show current state", order_path(order_number: @order.order_number) %>
+<% end %>
+
+<h2>Order State</h2>
+<p><strong>Customer Name:</strong> <%= @order.customer_name %></p>
+<p><strong>Address:</strong> <%= @order.address %></p>
+<p><strong>City:</strong> <%= @order.city %></p>
+<p><strong>Zipcode:</strong> <%= @order.zipcode %></p>
+
+<h2>Events (click to see order state at that point in time)</h2>
 <ul>
   <% @events.each do |event| %>
-    <li><%= "#{event.event_type} (#{event.metadata[:timestamp].strftime('%H:%M')})" %></li>
+    <li>
+      <%= link_to "#{event.event_type} (#{event.metadata[:timestamp].strftime('%H:%M:%S')})",
+                  order_path(order_number: @order.order_number, event_id: event.event_id),
+                  style: (@selected_event_id == event.event_id ? "font-weight: bold;" : "") %>
+    </li>
   <% end %>
 </ul>

@@ -4,12 +4,16 @@ class OrdersController < ApplicationController
   end
 
   def show
-    @order = if params[:event_id]
+    @events = Rails.configuration.event_store.read.stream("Order$#{params[:order_number]}").to_a
 
+    @order = if params[:event_id]
+      @current_event = @events.find { |e| e.event_id == params[:event_id] }
+      replay_order_until_event(params[:order_number], params[:event_id])
     else
       OrderReadModel.find_by(order_number: params[:order_number])
     end
-    @events = Rails.configuration.event_store.read.stream("Order$#{params[:order_number]}")
+
+    @selected_event_id = params[:event_id]
   end
 
   def submit
@@ -39,6 +43,16 @@ class OrdersController < ApplicationController
   end
 
   private
+
+  def replay_order_until_event(order_number, event_id)
+    order = Order.new(order_number)
+    events = event_store.read.stream("Order$#{order_number}")
+    events.each do |event|
+      order.apply(event)
+      break if event.event_id == event_id
+    end
+    order
+  end
 
   def submit_params
     params.require(:order).permit(:customer_name, :address, :city, :zipcode)
