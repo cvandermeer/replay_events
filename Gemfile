@@ -63,4 +63,4 @@ group :test do
 end
 gem "rails_event_store", "~> 2.17.1"
 
-gem "tailwindcss-rails", "~> 4.3"
+gem "tailwindcss-rails", "~> 4.4"
